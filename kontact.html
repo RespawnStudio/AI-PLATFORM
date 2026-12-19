@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакти — зворотній зв'язок</title>
+  <!-- Спільний файл стилів для всіх 4 сторінок -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Навігація: однакова на всіх сторінках -->
+  <header>
+    <nav>
+      <a href="study.html">Навчання</a>
+      <a href="content.html">Контент</a>
+      <a href="dead.html">Dead</a>
+      <a href="kontact.html" aria-current="page">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <h1>Зворотній зв'язок</h1>
+    <p class="contact-intro">Маєте питання, ідею чи помітили помилку? Напишіть нам, і ми відповімо на вказану пошту.</p>
+
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="contact-field">
+        <label for="name">Ім'я</label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+      </div>
+
+      <div class="contact-field">
+        <label for="email">Електронна пошта</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+
+      <div class="contact-field">
+        <label for="topic">Тема</label>
+        <select id="topic" name="topic">
+          <option value="question">Питання</option>
+          <option value="suggestion">Пропозиція</option>
+          <option value="error">Повідомити про помилку</option>
+          <option value="other">Інше</option>
+        </select>
+      </div>
+
+      <div class="contact-field">
+        <label for="message">Повідомлення</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+
+      <button type="submit" class="contact-button">Надіслати повідомлення</button>
+      <p id="form-status" class="contact-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2026 Наша команда</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.className = 'contact-status';
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      if (!name || !email || !message) {
+        status.textContent = 'Заповніть ім\'я, пошту та повідомлення.';
+        status.classList.add('is-error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Вкажіть коректну адресу пошти, наприклад name@example.com.';
+        status.classList.add('is-error');
+        return;
+      }
+
+      // Тут можна підключити відправку (Formspree, EmailJS або власний сервер).
+      status.textContent = 'Дякуємо, ' + name + '! Повідомлення надіслано.';
+      status.classList.add('is-success');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
